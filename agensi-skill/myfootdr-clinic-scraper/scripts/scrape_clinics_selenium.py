@@ -5,7 +5,7 @@ import csv
 import re
 import sys
 import time
-from urllib.parse import urljoin
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 from selenium import webdriver
@@ -53,9 +53,10 @@ def main():
     try:
         driver.get(args.url)
         WebDriverWait(driver, 20).until(lambda d: d.find_elements(By.TAG_NAME, "a"))
+        directory_host = urlparse(args.url).netloc
         for a in driver.find_elements(By.TAG_NAME, "a"):
             href = a.get_attribute("href")
-            if href and any(term in href.lower() for term in ("clinic", "podiatry", "podiatrist")):
+            if href and urlparse(href).netloc == directory_host and any(term in href.lower() for term in ("clinic", "podiatry", "podiatrist")):
                 if not any(skip in href.lower() for skip in ("our-clinics", "our-services", "about-us")) and href not in urls:
                     urls.append(href)
         print(f"Found {len(urls)} potential clinic links.")
