@@ -22,9 +22,10 @@ def clean_text(value):
     return re.sub(r"\s+", " ", value or "").strip()
 
 
-def is_clinic_link(url):
+def is_clinic_link(url, directory_url):
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or parsed.fragment:
+    directory_host = urlparse(directory_url).netloc
+    if parsed.scheme not in ("http", "https") or parsed.fragment or parsed.netloc != directory_host:
         return False
     low = url.lower()
     if not any(k in low for k in ("clinic", "podiatry", "podiatrist")):
@@ -125,7 +126,7 @@ def main():
     seen = set()
     for a in soup.find_all("a", href=True):
         link = urljoin(args.url, a["href"])
-        if is_clinic_link(link) and link not in seen:
+        if is_clinic_link(link, args.url) and link not in seen:
             seen.add(link)
             clinic_urls.append(link)
     print(f"Found {len(clinic_urls)} potential clinic pages.")
