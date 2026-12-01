@@ -24,6 +24,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: myfootdr-clinic-scraper-skill
-          path: agensi-skill/myfootdr-clinic-scraper-skill.zip
+          path: myfootdr-clinic-scraper-skill.zip
           if-no-files-found: error
           retention-days: 14
