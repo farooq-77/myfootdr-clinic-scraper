@@ -1,0 +1,29 @@
+name: Build Agensi skill ZIP
+on:
+  push:
+    branches:
+      - agensi-skill-package
+    paths:
+      - "agensi-skill/myfootdr-clinic-scraper/**"
+      - ".github/workflows/build-agensi-skill.yml"
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate Python syntax
+        run: python -m compileall -q agensi-skill/myfootdr-clinic-scraper/scripts
+      - name: Build upload ZIP
+        run: |
+          cd agensi-skill/myfootdr-clinic-scraper
+          zip -r ../../myfootdr-clinic-scraper-skill.zip SKILL.md scripts references
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myfootdr-clinic-scraper-skill
+          path: agensi-skill/myfootdr-clinic-scraper-skill.zip
+          if-no-files-found: error
+          retention-days: 14
