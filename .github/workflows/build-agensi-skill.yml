@@ -20,7 +20,7 @@ jobs:
       - name: Build upload ZIP
         run: |
           cd agensi-skill/myfootdr-clinic-scraper
-          zip -r ../../myfootdr-clinic-scraper-skill.zip SKILL.md scripts references
+          zip -r ../../myfootdr-clinic-scraper-skill.zip SKILL.md scripts references -x 'scripts/__pycache__/*'
       - uses: actions/upload-artifact@v4
         with:
           name: myfootdr-clinic-scraper-skill
